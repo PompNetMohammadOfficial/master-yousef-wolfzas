@@ -1,0 +1,21 @@
+name = "master-yousef-wolf-staging"
+main = "wolf-self-hosted-worker.js"
+account_id = "c928add6dbc281ff05f06c9ba7703aef"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# Dedicated isolated WOLF staging database. Never reuse the production WOLF KV/DO data.
+[[d1_databases]]
+binding = "DB"
+database_name = "master-yousef-wolf-staging"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations/wolf"
+
+[vars]
+WORKER_NAME = "master-yousef-wolf-staging"
+MAX_STREAMS = "64"
+SESSION_TTL_SECONDS = "300"
+DIAGNOSTICS = "0"
+
+[observability]
+enabled = true

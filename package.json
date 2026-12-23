@@ -1,0 +1,18 @@
+{
+  "name": "master-yousef-wolfzas",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MASTER YOUSEF WOLF Cloudflare Worker panel",
+  "scripts": {
+    "dev": "node scripts/verify-worker-core.js && wrangler d1 migrations apply master-yousef-wolf-staging --local --config wrangler.wolf-staging.toml && wrangler dev --config wrangler.wolf-staging.toml",
+    "deploy": "node scripts/verify-worker-core.js && node scripts/prepare-self-hosted-config.js && wrangler deploy --config wrangler.self-hosted.deploy.toml",
+    "tail": "wrangler tail",
+    "check": "node scripts/verify-worker-core.js && node scripts/repair-worker.js && node scripts/verify-wolf.js && node scripts/test-wolf-capabilities.js && npm run build && wrangler deploy --dry-run && npm run check:wolf-staging && npm run check:self-hosted",
+    "build": "node scripts/build-pages.js",
+    "check:wolf-staging": "node -e \"require('node:fs').rmSync('.wrangler/state-wolf-staging',{recursive:true,force:true})\" && wrangler d1 migrations apply master-yousef-wolf-staging --local --persist-to .wrangler/state-wolf-staging --config wrangler.wolf-staging.toml && node scripts/test-wolf-staging.js && wrangler deploy --dry-run --config wrangler.wolf-staging.toml",
+    "check:self-hosted": "node scripts/test-self-hosted-installer.js && node scripts/test-admin-password-init.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

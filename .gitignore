@@ -1,0 +1,35 @@
+# Node
+node_modules/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Wrangler
+.wrangler/
+
+# Generated static Pages output
+build/
+dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Logs
+*.log
+
+# Temporary WOLF staging deployment config
+wrangler.wolf-staging.deploy.toml
